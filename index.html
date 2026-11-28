@@ -82,6 +82,8 @@ iframe{width:100%;height:520px;border:.5px solid rgba(249,247,242,.4);background
 .appcta .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
 .appcta h2{font-size:clamp(30px,4vw,44px);margin:0 0 14px}
 .appcta p{margin:0;max-width:520px}
+.pin{color:var(--sage-d);text-decoration:none;border-bottom:1px solid rgba(94,101,84,.4);padding-bottom:2px}
+.pin:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .locked a{color:var(--ochre)}
 /* footer */
 footer{position:relative;overflow:hidden;background:var(--parch);padding:120px 0 50px;text-align:center}
@@ -173,8 +175,9 @@ footer p{position:relative}
       <h2>Run the reset in real time.</h2>
       <p>The field manual has a companion: a guided five-minute reset with a live timer, a freeze-type check and your tailored next step. Open it, register once, and use it whenever your system stalls.</p>
     </div>
-    <div>
+    <div style="text-align:center">
       <a class="btn" href="you_are_not_lazy_the_5_minute_index.html">OPEN THE 5-MINUTE RESET APP</a>
+      <p class="mono" style="margin:16px 0 0"><a class="pin" id="pin" href="#" target="_blank" rel="noopener">SAVE THIS PIN ON PINTEREST ↗</a></p>
     </div>
   </div>
 </section>
@@ -205,6 +208,14 @@ footer p{position:relative}
   var saved=get(KEY);
   if(saved){try{unlock(JSON.parse(saved).name)}catch(e){}}
   else $('prog').style.width='33%';
+  // Pinterest: pin the prepared 1x graphic, linking back to this page.
+  var pin=$('pin');
+  if(pin){
+    var base=location.origin+location.pathname.replace(/[^/]*$/,'');
+    pin.href='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(location.origin+location.pathname)
+      +'&media='+encodeURIComponent(base+'pinterest-pin-5-minute-start-method.png')
+      +'&description='+encodeURIComponent('You are not lazy — the 5-minute start method for when your brain feels stuck. Free eBook and interactive reset from Happy and Balanced with KamelDi.');
+  }
   var form=$('form'), btn=$('submit');
 
   function sendLead(f){
