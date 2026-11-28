@@ -116,7 +116,6 @@ footer p{position:relative}
         <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
         <button class="btn" id="submit" type="submit" style="margin-top:18px">BEGIN MY RESTORATION</button>
         <div class="err" id="e-form" role="alert"></div>
-        <p class="mono" id="demoNote" hidden style="color:var(--sage-d);opacity:.8">DEMO MODE — REGISTRATIONS ARE STORED ON THIS DEVICE ONLY.</p>
       </form>
       <div class="thanks" id="thanks" aria-live="polite">
         <p class="mono" style="margin:0 0 10px;color:var(--sage-d)">THANK YOU</p>
@@ -161,10 +160,10 @@ footer p{position:relative}
 <script>
 (function(){
   var KEY='kameldi_registered', LEADS='kameldi_leads';
-  // Email service endpoint (Formspree form URL), injected at serve time from
-  // the VITE_FORM_ENDPOINT environment variable. Empty = demo mode.
+  // Email service endpoint: the Formspree form URL. The VITE_FORM_ENDPOINT
+  // environment value (injected at serve time) overrides this default.
   var ENDPOINT=(window.__FORM_ENDPOINT__||'').trim();
-  if(!/^https?:\/\//.test(ENDPOINT)) ENDPOINT='';
+  if(!/^https?:\/\//.test(ENDPOINT)) ENDPOINT='https://formspree.io/f/mwlojnbb';
   var $=function(i){return document.getElementById(i)};
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -177,9 +176,9 @@ footer p{position:relative}
   if(saved){try{unlock(JSON.parse(saved).name)}catch(e){}}
   else $('prog').style.width='33%';
   var form=$('form'), btn=$('submit');
-  if(!ENDPOINT) $('demoNote').hidden=false;
+
   function sendLead(f){
-    if(!ENDPOINT) return Promise.resolve('local');
+
     return fetch(ENDPOINT,{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
