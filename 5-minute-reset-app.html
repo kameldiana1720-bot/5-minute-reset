@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The 5-Minute Paralysis Reset — Happy and Balanced with KamelDi</title>
   <meta name="description" content="A standalone, offline 5-minute nervous-system reset: paralysis mode selector, 300-second timer, and a four-phase reset guide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #faf7f2;
@@ -41,11 +44,65 @@
     .lede { margin: 0 0 26px; color: var(--olive-muted); font-size: 15px; max-width: 60ch; }
     .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive-muted); margin: 0 0 8px; }
     .card { background: var(--cream); border: 1px solid var(--sand-deep); border-radius: 18px; padding: 20px; }
-    .guide { margin-bottom: 18px; background: var(--sand); }
-    .steps { margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; font-size: 14px; }
-    .steps li { padding-left: 2px; }
-    .steps strong { color: var(--charcoal); }
-    .guide-note { margin: 14px 0 0; font-size: 12px; color: var(--olive-muted); }
+    /* How-to guide — landing page brand palette & typography */
+    .howto {
+      margin-bottom: 18px;
+      background: #f9f7f2;
+      border: 0.5px solid rgba(26, 28, 30, 0.28);
+      border-radius: 2px;
+      padding: 22px 20px;
+    }
+    .howto-label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5e6554;
+      margin: 0;
+    }
+    .howto-title {
+      font-family: Lora, Georgia, serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.2;
+      color: #1a1c1e;
+      margin: 8px 0 0;
+    }
+    .howto-steps {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      border-top: 0.5px solid rgba(26, 28, 30, 0.22);
+    }
+    .howto-steps li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 0.5px solid rgba(26, 28, 30, 0.14);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #1a1c1e;
+    }
+    .howto-steps li:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .howto-steps strong { font-weight: 600; color: #1a1c1e; }
+    .howto-num { font-family: Lora, Georgia, serif; font-size: 16px; font-weight: 600; line-height: 1.3; color: #5e6554; }
+    .howto-note {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      color: #5e6554;
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 0.5px solid rgba(26, 28, 30, 0.14);
+    }
+    @media (min-width: 640px) {
+      .howto { padding: 26px; }
+      .howto-title { font-size: 24px; }
+    }
     .modes { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .mode {
       font: inherit; text-align: left; cursor: pointer;
@@ -96,15 +153,28 @@
     <h1>The 5-Minute Paralysis Reset</h1>
     <p class="lede">A 300-second nervous-system reset you can keep on your own device — no account, no connection needed.</p>
 
-    <section class="card guide" aria-labelledby="guide-heading">
-      <p class="eyebrow" id="guide-heading">How to use it</p>
-      <ol class="steps">
-        <li><strong>Pick your freeze type.</strong> Tap Overwhelm, Perfectionism, or Dopamine / Doomscrolling so the tip matches what you feel right now.</li>
-        <li><strong>Press Start.</strong> A 300-second countdown begins and the progress bar slowly empties.</li>
-        <li><strong>Follow the minutes.</strong> Each phase card tells you what to do. Tap a phase or a quick-jump button to move the clock straight to that window.</li>
-        <li><strong>Pause whenever you need.</strong> Pause holds the clock, Reset returns it to 05:00 — stopping early is allowed.</li>
+    <section class="howto" aria-labelledby="howto-heading">
+      <p class="howto-label" id="howto-heading">How to use it</p>
+      <h2 class="howto-title">Four calm steps, five minutes</h2>
+      <ol class="howto-steps">
+        <li>
+          <span class="howto-num" aria-hidden="true">01</span>
+          <span><strong>Pick your freeze type.</strong> Tap Overwhelm, Perfectionism, or Dopamine / Doomscrolling so the tip matches what you feel right now.</span>
+        </li>
+        <li>
+          <span class="howto-num" aria-hidden="true">02</span>
+          <span><strong>Press Start.</strong> A 300-second countdown begins and the progress bar slowly empties.</span>
+        </li>
+        <li>
+          <span class="howto-num" aria-hidden="true">03</span>
+          <span><strong>Follow the minutes.</strong> Each phase card tells you what to do. Tap a phase or a quick-jump button to move the clock straight to that window.</span>
+        </li>
+        <li>
+          <span class="howto-num" aria-hidden="true">04</span>
+          <span><strong>Pause whenever you need.</strong> Pause holds the clock, Reset returns it to 05:00 — stopping early is allowed.</span>
+        </li>
       </ol>
-      <p class="guide-note">That is the whole method: five calm minutes, then you decide whether to continue.</p>
+      <p class="howto-note">That is the whole method: five calm minutes, then you decide whether to continue.</p>
     </section>
 
     <section class="card" aria-labelledby="mode-heading">
