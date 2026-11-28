@@ -113,7 +113,10 @@ footer p{position:relative}
         <label class="mono" for="goal">PERSONAL GOAL</label>
         <input id="goal" name="goal" placeholder="What do you want to start?" aria-describedby="e-goal">
         <div class="err" id="e-goal" role="alert"></div>
+        <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
         <button class="btn" id="submit" type="submit" style="margin-top:18px">BEGIN MY RESTORATION</button>
+        <div class="err" id="e-form" role="alert"></div>
+        <p class="mono" id="demoNote" hidden style="color:var(--sage-d);opacity:.8">DEMO MODE — REGISTRATIONS ARE STORED ON THIS DEVICE ONLY.</p>
       </form>
       <div class="thanks" id="thanks" aria-live="polite">
         <p class="mono" style="margin:0 0 10px;color:var(--sage-d)">THANK YOU</p>
@@ -154,9 +157,14 @@ footer p{position:relative}
   <p>You are not lazy. Your nervous system just needed safety before motion.</p>
 </footer>
 
+<script>window.__FORM_ENDPOINT__="__KAMELDI_FORM_ENDPOINT__";</script>
 <script>
 (function(){
   var KEY='kameldi_registered', LEADS='kameldi_leads';
+  // Email service endpoint (Formspree form URL), injected at serve time from
+  // the VITE_FORM_ENDPOINT environment variable. Empty = demo mode.
+  var ENDPOINT=(window.__FORM_ENDPOINT__||'').trim();
+  if(!/^https?:\/\//.test(ENDPOINT)) ENDPOINT='';
   var $=function(i){return document.getElementById(i)};
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -168,22 +176,52 @@ footer p{position:relative}
   var saved=get(KEY);
   if(saved){try{unlock(JSON.parse(saved).name)}catch(e){}}
   else $('prog').style.width='33%';
-  var form=$('form');
+  var form=$('form'), btn=$('submit');
+  if(!ENDPOINT) $('demoNote').hidden=false;
+  function sendLead(f){
+    if(!ENDPOINT) return Promise.resolve('local');
+    return fetch(ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        name:f.name, email:f.email, goal:f.goal,
+        _subject:'New registration — You Are Not Lazy',
+        _gotcha:$('gotcha').value
+      })
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return 'sent';
+    });
+  }
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var f={name:form.name.value.trim(),email:form.email.value.trim(),goal:form.goal.value.trim()};
+    if(btn.disabled) return;
+    var f={
+      name:$('name').value.trim(),
+      email:$('email').value.trim(),
+      goal:$('goal').value.trim()
+    };
     var ok=true;
-    function bad(id,msg){var el=$(id);el.setAttribute('aria-invalid','true');$('e-'+id).textContent=msg;ok=false}
+    function bad(id,msg){$(id).setAttribute('aria-invalid','true');$('e-'+id).textContent=msg;ok=false}
     ['name','email','goal'].forEach(function(id){$(id).removeAttribute('aria-invalid');$('e-'+id).textContent=''});
+    $('e-form').textContent='';
     if(f.name.length<2)bad('name','Please enter your name.');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email))bad('email','Please enter a valid email.');
     if(!ok)return;
-    var leads=[];try{leads=JSON.parse(get(LEADS)||'[]')}catch(e){}
-    f.at=new Date().toISOString(); leads.push(f); set(LEADS,JSON.stringify(leads));
-    set(KEY,JSON.stringify(f));
-    $('submit').disabled=true;
-    unlock(f.name);
-    setTimeout(function(){$('portal').scrollIntoView({behavior:'smooth'})},1600);
+    btn.disabled=true;
+    var label=btn.textContent;
+    btn.textContent='SENDING…';
+    sendLead(f).then(function(){
+      var leads=[];try{leads=JSON.parse(get(LEADS)||'[]')}catch(e){}
+      f.at=new Date().toISOString(); leads.push(f); set(LEADS,JSON.stringify(leads));
+      set(KEY,JSON.stringify(f));
+      unlock(f.name);
+      setTimeout(function(){$('portal').scrollIntoView({behavior:'smooth'})},1600);
+    }).catch(function(){
+      btn.disabled=false;
+      btn.textContent=label;
+      $('e-form').textContent='We could not send your registration just now. Please check your connection and try again.';
+    });
   });
   // unblur on scroll
   var els=document.querySelectorAll('.reveal');
