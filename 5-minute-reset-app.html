@@ -41,6 +41,11 @@
     .lede { margin: 0 0 26px; color: var(--olive-muted); font-size: 15px; max-width: 60ch; }
     .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive-muted); margin: 0 0 8px; }
     .card { background: var(--cream); border: 1px solid var(--sand-deep); border-radius: 18px; padding: 20px; }
+    .guide { margin-bottom: 18px; background: var(--sand); }
+    .steps { margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; font-size: 14px; }
+    .steps li { padding-left: 2px; }
+    .steps strong { color: var(--charcoal); }
+    .guide-note { margin: 14px 0 0; font-size: 12px; color: var(--olive-muted); }
     .modes { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .mode {
       font: inherit; text-align: left; cursor: pointer;
@@ -90,6 +95,17 @@
 
     <h1>The 5-Minute Paralysis Reset</h1>
     <p class="lede">A 300-second nervous-system reset you can keep on your own device — no account, no connection needed.</p>
+
+    <section class="card guide" aria-labelledby="guide-heading">
+      <p class="eyebrow" id="guide-heading">How to use it</p>
+      <ol class="steps">
+        <li><strong>Pick your freeze type.</strong> Tap Overwhelm, Perfectionism, or Dopamine / Doomscrolling so the tip matches what you feel right now.</li>
+        <li><strong>Press Start.</strong> A 300-second countdown begins and the progress bar slowly empties.</li>
+        <li><strong>Follow the minutes.</strong> Each phase card tells you what to do. Tap a phase or a quick-jump button to move the clock straight to that window.</li>
+        <li><strong>Pause whenever you need.</strong> Pause holds the clock, Reset returns it to 05:00 — stopping early is allowed.</li>
+      </ol>
+      <p class="guide-note">That is the whole method: five calm minutes, then you decide whether to continue.</p>
+    </section>
 
     <section class="card" aria-labelledby="mode-heading">
       <p class="eyebrow" id="mode-heading">1. Select your paralysis type</p>
