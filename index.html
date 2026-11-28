@@ -311,7 +311,7 @@ footer p{position:relative}
 <script>window.__FORM_ENDPOINT__="__KAMELDI_FORM_ENDPOINT__";</script>
 <script>
 (function(){
-  var KEY='kameldi_registered', LEADS='kameldi_leads';
+  var LEADS='kameldi_leads';
   // Email service endpoint: the Formspree form URL. The VITE_FORM_ENDPOINT
   // environment value (injected at serve time) overrides this default.
   var ENDPOINT=(window.__FORM_ENDPOINT__||'').trim();
@@ -324,9 +324,9 @@ footer p{position:relative}
     $('who').textContent=name; $('panel').classList.add('done');
     $('prog').style.width='100%';
   }
-  var saved=get(KEY);
-  if(saved){try{unlock(JSON.parse(saved).name)}catch(e){}}
-  else $('prog').style.width='33%';
+  // Always start from the registration form: a previous registration on this
+  // device is never restored, so no one sees another visitor's name.
+  $('prog').style.width='33%';
   // Pinterest: every share button pins the prepared 1x graphic, linking back to this page.
   var base=location.origin+location.pathname.replace(/[^/]*$/,'');
   var pinUrl='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(location.origin+location.pathname)
@@ -372,7 +372,6 @@ footer p{position:relative}
     sendLead(f).then(function(){
       var leads=[];try{leads=JSON.parse(get(LEADS)||'[]')}catch(e){}
       f.at=new Date().toISOString(); leads.push(f); set(LEADS,JSON.stringify(leads));
-      set(KEY,JSON.stringify(f));
       unlock(f.name);
       setTimeout(function(){$('portal').scrollIntoView({behavior:'smooth'})},1600);
     }).catch(function(){
