@@ -1,0 +1,12 @@
+{
+  "name": "5-minute-reset-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static landing page for You Are Not Lazy — The 5-Minute Paralysis Reset",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}
