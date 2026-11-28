@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 5-Minute Paralysis Reset — Happy and Balanced with KamelDi</title>
+  <meta name="description" content="A standalone, offline 5-minute nervous-system reset: paralysis mode selector, 300-second timer, and a four-phase reset guide." />
+  <style>
+    :root {
+      --cream: #faf7f2;
+      --sand: #efe8dc;
+      --sand-deep: #e2d7c3;
+      --warm-stone: #d5c9b4;
+      --charcoal: #2a2e29;
+      --olive-muted: #586256;
+      --olive-deep: #3a4638;
+      --terracotta: #b56947;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 24px 18px 56px; }
+    .top { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--sand-deep); }
+    .monogram {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--olive-deep); color: var(--cream);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; flex: none;
+    }
+    .brand { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive-muted); }
+    .book { font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.2; }
+    h1 { font-family: var(--serif); font-size: clamp(26px, 5vw, 36px); line-height: 1.15; margin: 28px 0 8px; font-weight: 600; }
+    .lede { margin: 0 0 26px; color: var(--olive-muted); font-size: 15px; max-width: 60ch; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive-muted); margin: 0 0 8px; }
+    .card { background: var(--cream); border: 1px solid var(--sand-deep); border-radius: 18px; padding: 20px; }
+    .modes { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mode {
+      font: inherit; text-align: left; cursor: pointer;
+      padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--warm-stone); background: var(--cream); color: var(--charcoal);
+      font-size: 14px; font-weight: 600;
+    }
+    .mode[aria-selected="true"] { background: var(--olive-deep); border-color: var(--olive-deep); color: var(--cream); }
+    .tip { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--sand); font-size: 14px; }
+    .grid { display: grid; gap: 18px; margin-top: 22px; }
+    @media (min-width: 760px) { .grid { grid-template-columns: 5fr 7fr; align-items: start; } }
+    .timer { text-align: center; }
+    .clock { font-family: var(--serif); font-size: clamp(48px, 12vw, 64px); font-weight: 600; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+    .caption { font-size: 12px; color: var(--olive-muted); margin: 0; }
+    .bar { height: 10px; border-radius: 999px; background: var(--sand); overflow: hidden; margin: 16px 0 0; }
+    .bar span { display: block; height: 100%; width: 100%; background: var(--olive-deep); transition: width 0.3s ease; }
+    .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+    button.ctl { font: inherit; cursor: pointer; border-radius: 999px; padding: 10px 20px; font-size: 14px; font-weight: 600; border: 1px solid var(--warm-stone); background: var(--cream); color: var(--charcoal); }
+    button.ctl.primary { background: var(--olive-deep); border-color: var(--olive-deep); color: var(--cream); }
+    button.ctl.ghost { background: var(--sand); }
+    .done { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(58, 70, 56, 0.3); background: var(--sand); font-size: 12px; text-align: left; }
+    .done.show { display: block; }
+    .done strong { display: block; color: var(--olive-deep); }
+    .jump { margin-top: 18px; border-top: 1px solid var(--sand-deep); padding-top: 14px; }
+    .jump .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .jump button { font: inherit; cursor: pointer; font-size: 12px; font-weight: 600; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--warm-stone); background: var(--sand); color: var(--charcoal); }
+    .phases { display: grid; gap: 10px; }
+    .phase { font: inherit; cursor: pointer; text-align: left; width: 100%; padding: 15px 16px; border-radius: 16px; border: 1px solid var(--sand-deep); background: var(--cream); color: inherit; }
+    .phase.active { border-color: var(--olive-deep); box-shadow: inset 0 0 0 1px var(--olive-deep); }
+    .phase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .phase-head strong { font-size: 14px; }
+    .window { font-size: 11px; font-weight: 600; color: var(--terracotta); background: var(--sand); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+    .phase p { margin: 6px 0 0; font-size: 13px; color: var(--olive-muted); }
+    footer { margin-top: 40px; border-top: 1px solid var(--sand-deep); padding-top: 18px; font-size: 12px; color: var(--olive-muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <span class="monogram" aria-hidden="true">KD</span>
+      <div>
+        <div class="brand">Happy and Balanced with KamelDi</div>
+        <div class="book">You Are Not Lazy</div>
+      </div>
+    </header>
+
+    <h1>The 5-Minute Paralysis Reset</h1>
+    <p class="lede">A 300-second nervous-system reset you can keep on your own device — no account, no connection needed.</p>
+
+    <section class="card" aria-labelledby="mode-heading">
+      <p class="eyebrow" id="mode-heading">1. Select your paralysis type</p>
+      <div class="modes" role="tablist" aria-label="Paralysis types">
+        <button type="button" class="mode" role="tab" aria-selected="true" data-mode="overwhelm">Overwhelm</button>
+        <button type="button" class="mode" role="tab" aria-selected="false" data-mode="perfectionism">Perfectionism</button>
+        <button type="button" class="mode" role="tab" aria-selected="false" data-mode="dopamine">Dopamine / Doomscrolling</button>
+      </div>
+      <p class="tip" id="mode-tip"></p>
+    </section>
+
+    <div class="grid">
+      <section class="card timer" aria-labelledby="timer-heading">
+        <p class="eyebrow" id="timer-heading">5-Minute Reset Timer</p>
+        <div class="clock" id="clock" role="timer" aria-live="off">05:00</div>
+        <p class="caption" id="caption">Ready to start — 300 seconds total</p>
+        <div class="bar"><span id="bar"></span></div>
+
+        <div class="done" id="done">
+          <strong>5-Minute Reset Complete</strong>
+          You showed up gently. You can continue for another few minutes or pause with zero guilt.
+        </div>
+
+        <div class="controls">
+          <button type="button" class="ctl primary" id="start">Start</button>
+          <button type="button" class="ctl ghost" id="pause">Pause</button>
+          <button type="button" class="ctl" id="reset">Reset</button>
+        </div>
+
+        <div class="jump">
+          <p class="eyebrow">Quick phase jump</p>
+          <div class="row">
+            <button type="button" data-jump="min1">Jump: Min 1 (05:00)</button>
+            <button type="button" data-jump="min2">Jump: Min 2 (04:00)</button>
+            <button type="button" data-jump="min34">Jump: Min 3–4 (03:00)</button>
+            <button type="button" data-jump="min5">Jump: Min 5 (01:00)</button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="phases-heading">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <p class="eyebrow" id="phases-heading" style="margin:0;">4-Phase Reset Breakdown</p>
+          <span style="font-size:12px;color:var(--olive-muted);">Click any phase to focus &amp; set window</span>
+        </div>
+        <div class="phases" style="margin-top:10px;">
+          <button type="button" class="phase active" data-phase="min1">
+            <span class="phase-head"><strong>Minute 1: Freeze Reset</strong><span class="window">05:00 start</span></span>
+            <p><strong>Physiological Sigh</strong> (double inhale through the nose, long slow exhale), <strong>Temperature Reset</strong> (cool water on wrists/face), and <strong>Shake It Out</strong> (release tension in hands and shoulders).</p>
+          </button>
+          <button type="button" class="phase" data-phase="min2">
+            <span class="phase-head"><strong>Minute 2: Slice the Elephant</strong><span class="window">04:00 window</span></span>
+            <p>Shrink the task into a <strong>2-minute micro-step</strong> so starting feels effortless—like opening a blank page or writing one rough sentence.</p>
+          </button>
+          <button type="button" class="phase" data-phase="min34">
+            <span class="phase-head"><strong>Minutes 3–4: Ugly First Draft</strong><span class="window">03:00 window</span></span>
+            <p>Aim for <strong>20% rough momentum</strong> without editing or polishing. Use placeholders like <code>[TBD]</code> so motion keeps moving.</p>
+          </button>
+          <button type="button" class="phase" data-phase="min5">
+            <span class="phase-head"><strong>Minute 5: Dopamine Cue &amp; Gentle Timer</strong><span class="window">01:00 window</span></span>
+            <p>Support gentle focus with <strong>Brown Noise</strong>, <strong>Temptation Bundling</strong> (a warm drink or calm ritual), or <strong>Body Doubling</strong>—with full permission to pause when the timer finishes.</p>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Happy and Balanced with KamelDi · The 5-Minute Paralysis Reset. Saved copy — open this file any time, even offline.
+    </footer>
+  </main>
+
+  <script>
+    var TOTAL_SECONDS = 300;
+
+    var MODES = {
+      overwhelm: {
+        tip: '3-Slot Brain Dump Filter: write every task on paper, circle just one relief step today, and hide the rest out of sight.'
+      },
+      perfectionism: {
+        tip: '20% Ugly First Draft rule: give yourself permission to draft messy rough notes now and save editing for later.'
+      },
+      dopamine: {
+        tip: '60-Second Scroll Interrupt: lock and move the phone out of reach, drink cold water, and pair a 2-minute start with brown noise or a warm drink.'
+      }
+    };
+
+    var PHASES = {
+      min1: 300,
+      min2: 240,
+      min34: 180,
+      min5: 60
+    };
+
+    var currentPhase = 'min1';
+    var remaining = TOTAL_SECONDS;
+    var intervalId = null;
+
+    var clock = document.getElementById('clock');
+    var caption = document.getElementById('caption');
+    var bar = document.getElementById('bar');
+    var done = document.getElementById('done');
+    var startBtn = document.getElementById('start');
+    var pauseBtn = document.getElementById('pause');
+    var resetBtn = document.getElementById('reset');
+    var modeTip = document.getElementById('mode-tip');
+    var modeButtons = document.querySelectorAll('[data-mode]');
+    var phaseButtons = document.querySelectorAll('[data-phase]');
+    var jumpButtons = document.querySelectorAll('[data-jump]');
+
+    function formatClock(seconds) {
+      var m = Math.floor(seconds / 60);
+      var s = seconds % 60;
+      return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+    }
+
+    function render() {
+      clock.textContent = formatClock(remaining);
+      bar.style.width = Math.max(0, Math.min(100, (remaining / TOTAL_SECONDS) * 100)) + '%';
+
+      if (remaining === 0) {
+        done.classList.add('show');
+        caption.textContent = 'Completed — gentle reset finished';
+        startBtn.textContent = 'Restart';
+      } else {
+        done.classList.remove('show');
+        if (intervalId !== null) {
+          caption.textContent = 'Timer running — follow your current step calmly';
+          startBtn.textContent = 'Running';
+        } else if (remaining === TOTAL_SECONDS) {
+          caption.textContent = 'Ready to start — 300 seconds total';
+          startBtn.textContent = 'Start';
+        } else {
+          caption.textContent = 'Paused — resume whenever ready';
+          startBtn.textContent = 'Resume';
+        }
+      }
+    }
+
+    function stopTimer() {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    }
+
+    function startTimer() {
+      if (intervalId !== null) return;
+      if (remaining <= 0) {
+        remaining = PHASES[currentPhase] || TOTAL_SECONDS;
+      }
+      done.classList.remove('show');
+      intervalId = setInterval(function () {
+        if (remaining > 0) {
+          remaining -= 1;
+          render();
+        } else {
+          stopTimer();
+          render();
+        }
+      }, 1000);
+      render();
+    }
+
+    function setPhase(key) {
+      stopTimer();
+      currentPhase = key;
+      remaining = PHASES[key] || TOTAL_SECONDS;
+      phaseButtons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-phase') === key);
+      });
+      render();
+    }
+
+    modeButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-mode');
+        modeButtons.forEach(function (b) {
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        modeTip.textContent = MODES[key].tip;
+      });
+    });
+
+    phaseButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setPhase(btn.getAttribute('data-phase'));
+      });
+    });
+
+    jumpButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setPhase(btn.getAttribute('data-jump'));
+      });
+    });
+
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', stopTimer);
+    resetBtn.addEventListener('click', function () {
+      stopTimer();
+      remaining = TOTAL_SECONDS;
+      currentPhase = 'min1';
+      phaseButtons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-phase') === 'min1');
+      });
+      render();
+    });
+
+    modeTip.textContent = MODES.overwhelm.tip;
+    render();
+  </script>
+</body>
+</html>
