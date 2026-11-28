@@ -108,6 +108,16 @@ input:focus-visible,textarea:focus-visible{outline-offset:6px}
 .pin{color:var(--sage-d);text-decoration:none;border-bottom:1px solid rgba(94,101,84,.4);padding-bottom:2px}
 .pin:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .locked a{color:var(--ochre)}
+/* honest comments */
+.voices{padding:100px 0;background:var(--parch);border-top:.5px solid rgba(26,28,30,.5)}
+.voices-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.voices h2{font-size:clamp(32px,4.4vw,48px);margin:12px 0 16px}
+.voices .note{color:var(--sage-d);opacity:.85;margin-top:18px}
+.voice-form{max-width:460px}
+.voice-form textarea{resize:vertical;line-height:1.5}
+.voice-form.done>*:not(.v-thanks){display:none}
+.v-thanks{border-left:2px solid var(--sage-d);padding:4px 0 4px 14px;margin:0;color:var(--sage-d)}
+@media(max-width:860px){.voices-grid{grid-template-columns:1fr}.voices{padding:70px 0}}
 /* footer */
 footer{position:relative;overflow:hidden;background:var(--parch);padding:120px 0 50px;text-align:center}
 footer .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:600;font-size:clamp(80px,22vw,300px);line-height:1;color:var(--ink);opacity:.06;user-select:none;pointer-events:none}
@@ -263,6 +273,33 @@ footer p{position:relative}
   </div>
 </section>
 
+<section class="voices" id="comments">
+  <div class="wrap">
+    <div class="voices-grid">
+      <div class="reveal">
+        <p class="mono" style="margin:0;color:var(--sage-d)">HONEST WORDS ONLY</p>
+        <h2>Tell me the truth.</h2>
+        <p>No five stars needed. If the reset worked, say what worked. If it did not, say exactly where it lost you — the blunt version is the useful one.</p>
+        <p class="mono note">Comments may be quoted on this page, with your first name only.</p>
+      </div>
+      <form class="voice-form reveal" id="voiceForm" novalidate>
+        <label class="mono" for="vName">NAME <span aria-hidden="true">*</span></label>
+        <input id="vName" name="vName" autocomplete="name" required aria-required="true" aria-describedby="e-vName">
+        <div class="err" id="e-vName" role="alert"></div>
+        <label class="mono" for="vEmail">EMAIL <span style="opacity:.55">(OPTIONAL)</span></label>
+        <input id="vEmail" name="vEmail" type="email" autocomplete="email" aria-describedby="e-vEmail">
+        <div class="err" id="e-vEmail" role="alert"></div>
+        <label class="mono" for="vText">YOUR HONEST COMMENT <span aria-hidden="true">*</span></label>
+        <textarea id="vText" name="vText" rows="4" required aria-required="true" aria-describedby="e-vText" placeholder="What worked, what did not, what you would change."></textarea>
+        <div class="err" id="e-vText" role="alert"></div>
+        <button class="btn" id="vSubmit" type="submit" style="margin-top:18px">SEND MY HONEST COMMENT</button>
+        <div class="err" id="e-vForm" role="alert"></div>
+        <p class="v-thanks mono" id="vThanks" hidden>THANK YOU — READ AND NOTED. HONEST BEATS FLATTERING.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="big" aria-hidden="true">BALANCED</div>
   <hr class="rule" style="margin-bottom:40px">
@@ -381,6 +418,40 @@ footer p{position:relative}
   });
   $('resetPause').addEventListener('click',function(){if(!tick) return;stopTick();paint('paused')});
   $('resetRestart').addEventListener('click',function(){stopTick();left=TOTAL;paint('ready')});
+  // Honest comments: same email endpoint as the registration form.
+  var vform=$('voiceForm'), vbtn=$('vSubmit');
+  vform.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(vbtn.disabled) return;
+    var name=$('vName').value.trim(), email=$('vEmail').value.trim(), text=$('vText').value.trim();
+    var vok=true;
+    function vbad(id,msg){$(id).setAttribute('aria-invalid','true');$('e-'+id).textContent=msg;vok=false}
+    ['vName','vEmail','vText'].forEach(function(id){$(id).removeAttribute('aria-invalid');$('e-'+id).textContent=''});
+    $('e-vForm').textContent='';
+    if(name.length<2) vbad('vName','Please enter your name.');
+    if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) vbad('vEmail','Please enter a valid email.');
+    if(text.length<10) vbad('vText','A few honest words, please — at least a sentence.');
+    if(!vok) return;
+    vbtn.disabled=true;
+    var vlabel=vbtn.textContent;
+    vbtn.textContent='SENDING…';
+    fetch(ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:name,email:email,comment:text,_subject:'Honest comment — You Are Not Lazy'})
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      vform.reset();
+      vform.classList.add('done');
+      $('vThanks').hidden=false;
+      vbtn.disabled=false;
+      vbtn.textContent=vlabel;
+    }).catch(function(){
+      vbtn.disabled=false;
+      vbtn.textContent=vlabel;
+      $('e-vForm').textContent='We could not send your comment just now. Please check your connection and try again.';
+    });
+  });
   // unblur on scroll
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
