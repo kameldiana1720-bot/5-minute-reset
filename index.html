@@ -22,6 +22,7 @@
   --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--parch);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
@@ -159,6 +160,7 @@ footer p{position:relative}
         <p>The 5-Minute Paralysis Reset. Six pages: the biology of task freeze, the reset sequence, three playbooks and printable desk tools.</p>
         <a class="btn" id="dl" href="you-are-not-lazy-kameldi.pdf" download="You-Are-Not-Lazy-KamelDi.pdf" aria-label="Download the PDF: You are not lazy, by KamelDi">DOWNLOAD THE PDF</a>
         <p class="mono" style="margin:16px 0 0"><a href="you_are_not_lazy_the_5_minute_index.html" style="color:var(--ochre)">OPEN THE 5-MINUTE RESET APP →</a></p>
+        <p class="mono" style="margin:10px 0 0"><a class="pin-share" href="#" target="_blank" rel="noopener" style="color:var(--ochre)" aria-label="Share this book on Pinterest">PIN THIS BOOK ON PINTEREST ↗</a></p>
       </div>
       <div>
         <iframe title="Live preview of the book" src="you-are-not-lazy-kameldi.pdf#page=1&toolbar=0&navpanes=0&view=FitH" loading="lazy"></iframe>
@@ -177,7 +179,7 @@ footer p{position:relative}
     </div>
     <div style="text-align:center">
       <a class="btn" href="you_are_not_lazy_the_5_minute_index.html">OPEN THE 5-MINUTE RESET APP</a>
-      <p class="mono" style="margin:16px 0 0"><a class="pin" id="pin" href="#" target="_blank" rel="noopener">SAVE THIS PIN ON PINTEREST ↗</a></p>
+      <p class="mono" style="margin:16px 0 0"><a class="pin pin-share" href="#" target="_blank" rel="noopener" aria-label="Save this pin on Pinterest">SAVE THIS PIN ON PINTEREST ↗</a></p>
     </div>
   </div>
 </section>
@@ -187,6 +189,7 @@ footer p{position:relative}
   <hr class="rule" style="margin-bottom:40px">
   <p class="mono">HAPPY AND BALANCED WITH KAMELDI</p>
   <p>You are not lazy. Your nervous system just needed safety before motion.</p>
+  <p class="mono" style="margin-top:22px"><a class="pin pin-share" href="#" target="_blank" rel="noopener" aria-label="Share Happy and Balanced with KamelDi on Pinterest">SHARE ON PINTEREST ↗</a></p>
 </footer>
 
 <script>window.__FORM_ENDPOINT__="__KAMELDI_FORM_ENDPOINT__";</script>
@@ -208,14 +211,13 @@ footer p{position:relative}
   var saved=get(KEY);
   if(saved){try{unlock(JSON.parse(saved).name)}catch(e){}}
   else $('prog').style.width='33%';
-  // Pinterest: pin the prepared 1x graphic, linking back to this page.
-  var pin=$('pin');
-  if(pin){
-    var base=location.origin+location.pathname.replace(/[^/]*$/,'');
-    pin.href='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(location.origin+location.pathname)
-      +'&media='+encodeURIComponent(base+'pinterest-pin-5-minute-start-method.png')
-      +'&description='+encodeURIComponent('You are not lazy — the 5-minute start method for when your brain feels stuck. Free eBook and interactive reset from Happy and Balanced with KamelDi.');
-  }
+  // Pinterest: every share button pins the prepared 1x graphic, linking back to this page.
+  var base=location.origin+location.pathname.replace(/[^/]*$/,'');
+  var pinUrl='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(location.origin+location.pathname)
+    +'&media='+encodeURIComponent(base+'pinterest-pin-5-minute-start-method.png')
+    +'&description='+encodeURIComponent('You are not lazy — the 5-minute start method for when your brain feels stuck. Free eBook and interactive reset from Happy and Balanced with KamelDi.');
+  var pins=document.querySelectorAll('.pin-share');
+  for(var p=0;p<pins.length;p++) pins[p].href=pinUrl;
   var form=$('form'), btn=$('submit');
 
   function sendLead(f){
