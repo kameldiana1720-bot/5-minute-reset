@@ -283,7 +283,7 @@
 
         <!-- UNLOCKED INTERACTIVE APP VIEW (Strictly hidden until Name + valid Email are registered) -->
         <div id="unlocked-reset-app" class="mx-auto mt-10 hidden max-w-5xl rounded-3xl border border-warmStone bg-sand/70 p-5 shadow-sm sm:p-8" aria-live="polite">
-          <!-- Top Member Bar: Greeting + CSV Export + Switch / Sign Out -->
+          <!-- Top Member Bar: Greeting + Switch / Sign Out -->
           <div class="flex flex-col justify-between gap-4 border-b border-sandDeep pb-5 md:flex-row md:items-center">
             <div>
               <span class="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-1 text-xs font-semibold text-oliveDeep">
@@ -297,13 +297,6 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                id="export-leads-btn"
-                class="rounded-full border border-warmStone bg-cream px-4 py-2 text-xs font-semibold text-charcoal transition hover:bg-sand focus:outline-none focus:ring-2 focus:ring-oliveDeep"
-              >
-                Export Leads (CSV)
-              </button>
               <button
                 type="button"
                 id="lock-switch-user-btn"
@@ -706,7 +699,6 @@
       const heroAccessStatus = document.getElementById('hero-access-status');
       const navUnlockBtn = document.getElementById('nav-unlock-btn');
       const lockSwitchBtn = document.getElementById('lock-switch-user-btn');
-      const exportLeadsBtn = document.getElementById('export-leads-btn');
       const exportLeadsGatedBtn = document.getElementById('export-leads-gated-btn');
       const leadsActionMessage = document.getElementById('leads-action-message');
 
@@ -1107,10 +1099,6 @@
             }, 250);
           }
         });
-      }
-
-      if (exportLeadsBtn) {
-        exportLeadsBtn.addEventListener('click', exportLeadsToCsv);
       }
 
       if (exportLeadsGatedBtn) {
