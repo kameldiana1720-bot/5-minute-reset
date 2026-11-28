@@ -77,12 +77,19 @@ input:focus-visible,textarea:focus-visible{outline-offset:6px}
 .portal .meta{color:var(--ochre)}
 iframe{width:100%;height:520px;border:.5px solid rgba(249,247,242,.4);background:#fff;border-radius:2px}
 .locked{border:.5px dashed rgba(249,247,242,.4);padding:40px;text-align:center}
+/* reset app */
+.appcta{padding:100px 0 40px;background:var(--parch)}
+.appcta .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.appcta h2{font-size:clamp(30px,4vw,44px);margin:0 0 14px}
+.appcta p{margin:0;max-width:520px}
+.pin{color:var(--sage-d);text-decoration:none;border-bottom:1px solid rgba(94,101,84,.4);padding-bottom:2px}
+.pin:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .locked a{color:var(--ochre)}
 /* footer */
 footer{position:relative;overflow:hidden;background:var(--parch);padding:120px 0 50px;text-align:center}
 footer .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:600;font-size:clamp(80px,22vw,300px);line-height:1;color:var(--ink);opacity:.06;user-select:none;pointer-events:none}
 footer p{position:relative}
-@media(max-width:860px){.reg,.portal .grid{grid-template-columns:1fr}.reg-r{padding:50px 28px}.book{width:230px;height:320px}.panel{min-height:430px}.cc .mono.hide{display:none}.brand{display:none}}
+@media(max-width:860px){.reg,.portal .grid,.appcta .wrap{grid-template-columns:1fr}.reg-r{padding:50px 28px}.book{width:230px;height:320px}.panel{min-height:430px}.cc .mono.hide{display:none}.brand{display:none}}
 </style>
 </head>
 <body>
@@ -151,11 +158,26 @@ footer p{position:relative}
         <h2>You Are Not Lazy</h2>
         <p>The 5-Minute Paralysis Reset. Six pages: the biology of task freeze, the reset sequence, three playbooks and printable desk tools.</p>
         <a class="btn" id="dl" href="you-are-not-lazy-kameldi.pdf" download="You-Are-Not-Lazy-KamelDi.pdf" aria-label="Download the PDF: You are not lazy, by KamelDi">DOWNLOAD THE PDF</a>
+        <p class="mono" style="margin:16px 0 0"><a href="you_are_not_lazy_the_5_minute_index.html" style="color:var(--ochre)">OPEN THE 5-MINUTE RESET APP →</a></p>
       </div>
       <div>
         <iframe title="Live preview of the book" src="you-are-not-lazy-kameldi.pdf#page=1&toolbar=0&navpanes=0&view=FitH" loading="lazy"></iframe>
         <p class="mono" style="margin:10px 0 0;opacity:.7">Live preview — scroll the first pages.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="appcta" id="reset-app">
+  <div class="wrap reveal">
+    <div>
+      <p class="mono" style="margin:0 0 12px;color:var(--sage-d)">INTERACTIVE · 5-MINUTE RESET</p>
+      <h2>Run the reset in real time.</h2>
+      <p>The field manual has a companion: a guided five-minute reset with a live timer, a freeze-type check and your tailored next step. Open it, register once, and use it whenever your system stalls.</p>
+    </div>
+    <div style="text-align:center">
+      <a class="btn" href="you_are_not_lazy_the_5_minute_index.html">OPEN THE 5-MINUTE RESET APP</a>
+      <p class="mono" style="margin:16px 0 0"><a class="pin" id="pin" href="#" target="_blank" rel="noopener">SAVE THIS PIN ON PINTEREST ↗</a></p>
     </div>
   </div>
 </section>
@@ -186,6 +208,14 @@ footer p{position:relative}
   var saved=get(KEY);
   if(saved){try{unlock(JSON.parse(saved).name)}catch(e){}}
   else $('prog').style.width='33%';
+  // Pinterest: pin the prepared 1x graphic, linking back to this page.
+  var pin=$('pin');
+  if(pin){
+    var base=location.origin+location.pathname.replace(/[^/]*$/,'');
+    pin.href='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(location.origin+location.pathname)
+      +'&media='+encodeURIComponent(base+'pinterest-pin-5-minute-start-method.png')
+      +'&description='+encodeURIComponent('You are not lazy — the 5-minute start method for when your brain feels stuck. Free eBook and interactive reset from Happy and Balanced with KamelDi.');
+  }
   var form=$('form'), btn=$('submit');
 
   function sendLead(f){
