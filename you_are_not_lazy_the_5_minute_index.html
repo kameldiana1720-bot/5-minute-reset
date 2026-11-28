@@ -661,7 +661,7 @@
       </div>
 
       <p class="mt-3 text-sm leading-relaxed text-oliveMuted">
-        Connect your <span class="font-medium text-charcoal">You Are Not Lazy: The 5-Minute Paralysis Reset</span> eBook checkout, store page, or PDF download link below and test it directly.
+        Your eBook, <span class="font-medium text-charcoal">You Are Not Lazy: The 5-Minute Paralysis Reset</span>, is ready — open or download the PDF below. If you host the book elsewhere, save that link here instead.
       </p>
 
       <div class="mt-5 space-y-2">
@@ -684,19 +684,19 @@
           </button>
         </div>
         <p id="checkout-link-status" class="min-h-[1.25rem] text-xs text-oliveMuted">
-          Save your Gumroad, Lemon Squeezy, Payhip, or PDF URL to wire up the checkout button.
+          Ready: the full eBook PDF is included with this page.
         </p>
       </div>
 
       <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <a
           id="checkout-destination-link"
-          href="#reset-app"
+          href="you-are-not-lazy-kameldi.pdf"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center justify-center rounded-full bg-oliveDeep px-6 py-3 text-sm font-semibold text-cream transition hover:bg-charcoal focus:outline-none focus:ring-2 focus:ring-oliveDeep focus:ring-offset-2 focus:ring-offset-cream"
         >
-          Open eBook Link
+          Open the eBook (PDF)
         </a>
         <button
           type="button"
@@ -717,6 +717,8 @@
       const PROFILE_STORAGE_KEY = 'calmmind_reset_registered_user_v1';
       const LEADS_STORAGE_KEY = 'calmmind_reset_leads_v1';
       const CHECKOUT_URL_STORAGE_KEY = 'calmmind_reset_checkout_url_v1';
+      // The eBook ships with this page; used until a custom checkout link is saved.
+      const DEFAULT_EBOOK_URL = 'you-are-not-lazy-kameldi.pdf';
       const TOTAL_SECONDS = 300;
 
       // Paralysis mode data
@@ -1239,10 +1241,13 @@
 
       function hydrateCheckoutUrl() {
         const saved = safeGetItem(CHECKOUT_URL_STORAGE_KEY);
-        if (saved && checkoutUrlInput && checkoutDestinationLink) {
-          checkoutUrlInput.value = saved;
-          checkoutDestinationLink.href = saved;
-          checkoutLinkStatus.textContent = 'Active eBook link: ' + saved;
+        if (!checkoutDestinationLink) return;
+        checkoutDestinationLink.href = saved || DEFAULT_EBOOK_URL;
+        if (saved && checkoutUrlInput) checkoutUrlInput.value = saved;
+        if (checkoutLinkStatus) {
+          checkoutLinkStatus.textContent = saved
+            ? 'Active eBook link: ' + saved
+            : 'Ready: the full eBook PDF is included with this page.';
         }
       }
 

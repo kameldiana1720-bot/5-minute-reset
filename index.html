@@ -79,10 +79,25 @@ input:focus-visible,textarea:focus-visible{outline-offset:6px}
 iframe{width:100%;height:520px;border:.5px solid rgba(249,247,242,.4);background:#fff;border-radius:2px}
 .locked{border:.5px dashed rgba(249,247,242,.4);padding:40px;text-align:center}
 /* reset app */
-.appcta{padding:100px 0 40px;background:var(--parch)}
-.appcta .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.appcta{padding:100px 0;background:var(--parch-2);border-top:.5px solid rgba(26,28,30,.5)}
+.appcta .head{max-width:640px;margin:0 auto 36px;text-align:center}
 .appcta h2{font-size:clamp(30px,4vw,44px);margin:0 0 14px}
-.appcta p{margin:0;max-width:520px}
+.appcta p{margin:0}
+.appcta .head p{max-width:560px;margin:0 auto}
+.reset-card{max-width:720px;margin:0 auto;background:var(--parch);border:.5px solid rgba(26,28,30,.35);border-radius:3px;padding:clamp(22px,4vw,38px)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.modes button{font-family:var(--mono);font-size:13px;letter-spacing:.04em;padding:10px 14px;border:.5px solid rgba(26,28,30,.35);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer;transition:background .25s,color .25s}
+.modes button[aria-selected=true]{background:var(--sage-d);border-color:var(--sage-d);color:var(--parch)}
+.tip{border-left:2px solid var(--ochre);padding:2px 0 2px 14px;margin:18px 0 0;min-height:78px}
+.clock{font-family:var(--mono);font-size:clamp(52px,12vw,76px);line-height:1;text-align:center;margin:22px 0 0;font-variant-numeric:tabular-nums}
+.tbar{height:3px;background:rgba(26,28,30,.14);margin-top:18px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--sage-d);transition:width .3s}
+.tcap{text-align:center;margin-top:10px;color:var(--sage-d)}
+.tcontrols{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.tbtn{font-family:var(--mono);font-size:14px;letter-spacing:.06em;padding:12px 22px;border-radius:2px;cursor:pointer;border:.5px solid var(--sage-d);background:transparent;color:var(--sage-d);transition:background .25s,color .25s}
+.tbtn.primary{background:var(--sage-d);color:var(--parch)}
+.tbtn:hover{background:var(--ink);border-color:var(--ink);color:var(--parch)}
+.appcta .more{text-align:center;margin-top:26px}
 .pin{color:var(--sage-d);text-decoration:none;border-bottom:1px solid rgba(94,101,84,.4);padding-bottom:2px}
 .pin:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .locked a{color:var(--ochre)}
@@ -90,7 +105,7 @@ iframe{width:100%;height:520px;border:.5px solid rgba(249,247,242,.4);background
 footer{position:relative;overflow:hidden;background:var(--parch);padding:120px 0 50px;text-align:center}
 footer .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:600;font-size:clamp(80px,22vw,300px);line-height:1;color:var(--ink);opacity:.06;user-select:none;pointer-events:none}
 footer p{position:relative}
-@media(max-width:860px){.reg,.portal .grid,.appcta .wrap{grid-template-columns:1fr}.reg-r{padding:50px 28px}.book{width:230px;height:320px}.panel{min-height:430px}.cc .mono.hide{display:none}.brand{display:none}}
+@media(max-width:860px){.reg,.portal .grid{grid-template-columns:1fr}.reg-r{padding:50px 28px}.book{width:230px;height:320px}.panel{min-height:430px}.cc .mono.hide{display:none}.brand{display:none}}
 </style>
 </head>
 <body>
@@ -171,16 +186,35 @@ footer p{position:relative}
 </section>
 
 <section class="appcta" id="reset-app">
-  <div class="wrap reveal">
-    <div>
-      <p class="mono" style="margin:0 0 12px;color:var(--sage-d)">INTERACTIVE · 5-MINUTE RESET</p>
-      <h2>Run the reset in real time.</h2>
-      <p>The field manual has a companion: a guided five-minute reset with a live timer, a freeze-type check and your tailored next step. Open it, register once, and use it whenever your system stalls.</p>
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="mono" style="margin:0 0 12px;color:var(--sage-d)">INTERACTIVE · THE 5-MINUTE PARALYSIS RESET</p>
+      <h2>Run the reset right here.</h2>
+      <p>Pick what froze you, press start, and let the clock carry the first five minutes. No willpower required.</p>
     </div>
-    <div style="text-align:center">
-      <a class="btn" href="you_are_not_lazy_the_5_minute_index.html">OPEN THE 5-MINUTE RESET APP</a>
-      <p class="mono" style="margin:16px 0 0"><a class="pin pin-share" href="#" target="_blank" rel="noopener" aria-label="Save this pin on Pinterest">SAVE THIS PIN ON PINTEREST ↗</a></p>
+    <div class="reset-card reveal">
+      <p class="mono" style="margin:0">1 · SELECT YOUR FREEZE TYPE</p>
+      <div class="modes" role="tablist" aria-label="Freeze type">
+        <button type="button" role="tab" aria-selected="true" data-mode="overwhelm">OVERWHELM</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="perfectionism">PERFECTIONISM</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="dopamine">DOPAMINE / SCROLLING</button>
+      </div>
+      <p class="tip" id="resetTip" aria-live="polite"></p>
+      <p class="mono" style="margin:24px 0 0;text-align:center">2 · START THE 5-MINUTE CLOCK</p>
+      <div class="clock" id="resetClock">05:00</div>
+      <div class="tbar" aria-hidden="true"><i id="resetFill"></i></div>
+      <p class="mono tcap" id="resetCap" aria-live="polite">Ready — 300 seconds total</p>
+      <div class="tcontrols">
+        <button class="tbtn primary" id="resetStart" type="button">START</button>
+        <button class="tbtn" id="resetPause" type="button">PAUSE</button>
+        <button class="tbtn" id="resetRestart" type="button">RESET</button>
+      </div>
     </div>
+    <p class="mono more">
+      <a class="pin" href="you_are_not_lazy_the_5_minute_index.html">OPEN THE FULL 4-PHASE GUIDE →</a>
+      <span style="opacity:.5"> · </span>
+      <a class="pin pin-share" href="#" target="_blank" rel="noopener" aria-label="Save this pin on Pinterest">SAVE THIS PIN ON PINTEREST ↗</a>
+    </p>
   </div>
 </section>
 
@@ -265,6 +299,43 @@ footer p{position:relative}
       $('e-form').textContent='We could not send your registration just now. Please check your connection and try again.';
     });
   });
+  // Embedded 5-minute reset: freeze type picks the tip, then a 300-second clock.
+  var TOTAL=300, left=TOTAL, tick=null;
+  var TIPS={
+    overwhelm:'3-Slot Brain Dump Filter: write every task on paper, circle just one relief step today, and hide the rest out of sight.',
+    perfectionism:'20% Ugly First Draft rule: give yourself permission to draft messy rough notes now and save editing for later.',
+    dopamine:'60-Second Scroll Interrupt: lock and move the phone out of reach, drink cold water, and pair a 2-minute start with brown noise or a warm drink.'
+  };
+  var tip=$('resetTip'), clock=$('resetClock'), fill=$('resetFill'), cap=$('resetCap');
+  function two(n){return (n<10?'0':'')+n}
+  function paint(state){
+    clock.textContent=two(Math.floor(left/60))+':'+two(left%60);
+    fill.style.width=(left/TOTAL*100)+'%';
+    if(left===0) cap.textContent='Complete. You showed up — that was the hard part.';
+    else if(state==='running') cap.textContent='Running — follow the clock, not the pressure.';
+    else if(state==='paused') cap.textContent='Paused — resume whenever you are ready.';
+    else cap.textContent='Ready — '+TOTAL+' seconds total';
+  }
+  var modes=document.querySelectorAll('.modes button');
+  for(var m=0;m<modes.length;m++){
+    modes[m].addEventListener('click',function(){
+      for(var i=0;i<modes.length;i++) modes[i].setAttribute('aria-selected',String(modes[i]===this));
+      tip.textContent=TIPS[this.getAttribute('data-mode')];
+    });
+  }
+  tip.textContent=TIPS.overwhelm;
+  function stopTick(){if(tick){clearInterval(tick);tick=null}}
+  $('resetStart').addEventListener('click',function(){
+    if(tick||left===0) return;
+    tick=setInterval(function(){
+      left--;
+      if(left<=0){left=0;stopTick();paint('done');}
+      else paint('running');
+    },1000);
+    paint('running');
+  });
+  $('resetPause').addEventListener('click',function(){if(!tick) return;stopTick();paint('paused')});
+  $('resetRestart').addEventListener('click',function(){stopTick();left=TOTAL;paint('ready')});
   // unblur on scroll
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
