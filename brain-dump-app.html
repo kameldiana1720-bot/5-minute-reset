@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 3-Slot Brain Dump — Happy and Balanced with KamelDi</title>
+  <meta name="description" content="A calm three-slot brain dump: empty every task onto the page, then keep one relief step for today, park the rest for this week, and hide what can wait." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf7f2;
+      --sand: #efe8dc;
+      --sand-deep: #e2d7c3;
+      --warm-stone: #d5c9b4;
+      --charcoal: #2a2e29;
+      --olive-muted: #586256;
+      --olive-deep: #3a4638;
+      --terracotta: #b56947;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 24px 18px 56px; }
+    .top { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--sand-deep); flex-wrap: wrap; }
+    .monogram {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--olive-deep); color: var(--cream);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; flex: none;
+    }
+    .headtext { min-width: 0; }
+    .brand { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive-muted); }
+    .book { font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.2; }
+    .topnav { margin-left: auto; display: flex; gap: 14px; font-size: 12px; font-weight: 600; }
+    .topnav a { color: var(--olive-deep); text-decoration: none; }
+    .topnav a:hover { color: var(--charcoal); }
+    h1 { font-family: var(--serif); font-size: clamp(26px, 5vw, 36px); line-height: 1.15; margin: 28px 0 8px; font-weight: 600; }
+    .lede { margin: 0 0 26px; color: var(--olive-muted); font-size: 15px; max-width: 60ch; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive-muted); margin: 0 0 8px; }
+    .card { background: var(--cream); border: 1px solid var(--sand-deep); border-radius: 18px; padding: 20px; }
+    .howto {
+      margin-bottom: 18px;
+      background: #f9f7f2;
+      border: 0.5px solid rgba(26, 28, 30, 0.28);
+      border-radius: 2px;
+      padding: 22px 20px;
+    }
+    .howto-label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #5e6554; margin: 0;
+    }
+    .howto-title { font-family: Lora, Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.2; color: #1a1c1e; margin: 8px 0 0; }
+    .howto-steps { list-style: none; margin: 16px 0 0; padding: 0; border-top: 0.5px solid rgba(26, 28, 30, 0.22); }
+    .howto-steps li {
+      display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 13px 0;
+      border-bottom: 0.5px solid rgba(26, 28, 30, 0.14);
+      font-size: 14px; line-height: 1.55; color: #1a1c1e;
+    }
+    .howto-steps li:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .howto-steps strong { font-weight: 600; color: #1a1c1e; }
+    .howto-num { font-family: Lora, Georgia, serif; font-size: 16px; font-weight: 600; line-height: 1.3; color: #5e6554; }
+    .howto-note {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px; line-height: 1.6; color: #5e6554;
+      margin: 14px 0 0; padding-top: 12px; border-top: 0.5px solid rgba(26, 28, 30, 0.14);
+    }
+    @media (min-width: 640px) {
+      .howto { padding: 26px; }
+      .howto-title { font-size: 24px; }
+    }
+    .addrow { display: flex; gap: 8px; flex-wrap: wrap; }
+    .addrow input {
+      flex: 1 1 220px; min-width: 0; font: inherit; font-size: 14px;
+      padding: 11px 14px; border-radius: 999px;
+      border: 1px solid var(--warm-stone); background: var(--cream); color: var(--charcoal);
+    }
+    .addrow input:focus { outline: 2px solid var(--olive-deep); outline-offset: 1px; }
+    button.ctl {
+      font: inherit; cursor: pointer; border-radius: 999px; padding: 10px 20px;
+      font-size: 14px; font-weight: 600; border: 1px solid var(--warm-stone);
+      background: var(--cream); color: var(--charcoal);
+    }
+    button.ctl.primary { background: var(--olive-deep); border-color: var(--olive-deep); color: var(--cream); }
+    .items { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+    .item {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border: 1px solid var(--sand-deep); border-radius: 12px; background: var(--sand);
+    }
+    .item-text { font-size: 14px; overflow-wrap: anywhere; }
+    .item-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex: none; }
+    .item-actions button {
+      font: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
+      border-radius: 999px; padding: 5px 10px; white-space: nowrap;
+      border: 1px solid var(--warm-stone); background: var(--cream); color: var(--charcoal);
+    }
+    .item-actions button:hover { border-color: var(--olive-deep); }
+    .item-actions button[data-slot="today"] { background: var(--olive-deep); border-color: var(--olive-deep); color: var(--cream); }
+    .empty { margin: 12px 0 0; font-size: 13px; color: var(--olive-muted); }
+    .slots { display: grid; gap: 14px; margin-top: 18px; }
+    @media (min-width: 760px) { .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+    .slot.today { border-color: var(--olive-deep); background: #f9f7f2; }
+    .hint { margin: 0; font-size: 12px; color: var(--olive-muted); }
+    .actions { margin: 22px 0 0; text-align: center; }
+    .linkbtn {
+      font: inherit; font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px; letter-spacing: 0.12em; cursor: pointer;
+      background: none; border: 0; padding: 6px; color: var(--olive-muted);
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .linkbtn:hover { color: var(--terracotta); }
+    footer { margin-top: 40px; border-top: 1px solid var(--sand-deep); padding-top: 18px; font-size: 12px; color: var(--olive-muted); }
+    footer a { color: var(--olive-deep); font-weight: 600; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <span class="monogram" aria-hidden="true">KD</span>
+      <div class="headtext">
+        <div class="brand">Happy and Balanced with KamelDi</div>
+        <div class="book">You Are Not Lazy</div>
+      </div>
+      <nav class="topnav" aria-label="Apps">
+        <a href="index.html">Home</a>
+        <a href="5-minute-reset-app.html">5-Minute Reset</a>
+      </nav>
+    </header>
+
+    <h1>The 3-Slot Brain Dump</h1>
+    <p class="lede">Empty every task onto the page, then give each one a home: one relief step for today, something parked for this week, or out of sight for now. A full head is not a plan — three clear slots are.</p>
+
+    <section class="howto" aria-labelledby="howto-heading">
+      <p class="howto-label" id="howto-heading">How to use it</p>
+      <h2 class="howto-title">Dump first, decide second</h2>
+      <ol class="howto-steps">
+        <li>
+          <span class="howto-num" aria-hidden="true">01</span>
+          <span><strong>Dump it all.</strong> Type every open task without sorting or judging. Getting it out of your head is the first relief.</span>
+        </li>
+        <li>
+          <span class="howto-num" aria-hidden="true">02</span>
+          <span><strong>Pick one relief step.</strong> Choose the single task that would make today feel lighter. Only one can hold the today slot.</span>
+        </li>
+        <li>
+          <span class="howto-num" aria-hidden="true">03</span>
+          <span><strong>Park the rest for this week.</strong> Everything that matters but is not for today goes into the week slot.</span>
+        </li>
+        <li>
+          <span class="howto-num" aria-hidden="true">04</span>
+          <span><strong>Hide what can wait.</strong> Send the noise out of sight. Hiding is not quitting — it is giving your attention one job.</span>
+        </li>
+      </ol>
+      <p class="howto-note">Everything stays on this device only. Close the page and come back later — your slots are still here.</p>
+    </section>
+
+    <section class="card" aria-labelledby="dump-heading">
+      <p class="eyebrow" id="dump-heading">1 · The dump</p>
+      <form class="addrow" id="dump-form">
+        <label class="sr-only" for="task-input">What is on your mind?</label>
+        <input id="task-input" type="text" maxlength="140" placeholder="One thing on your mind…" autocomplete="off" />
+        <button type="submit" class="ctl primary">Add to the dump</button>
+      </form>
+      <ul class="items" id="dump-list" aria-live="polite"></ul>
+      <p class="empty" id="dump-empty">Nothing in the dump. Add one thing above.</p>
+    </section>
+
+    <div class="slots">
+      <section class="card slot today" aria-labelledby="today-heading">
+        <p class="eyebrow" id="today-heading">2 · One relief step today</p>
+        <p class="hint">Only one. Picking a new one sends the old step back to the dump.</p>
+        <ul class="items" id="today-list" aria-live="polite"></ul>
+        <p class="empty" id="today-empty">No step chosen yet.</p>
+      </section>
+
+      <section class="card slot" aria-labelledby="week-heading">
+        <p class="eyebrow" id="week-heading">3 · This week</p>
+        <ul class="items" id="week-list" aria-live="polite"></ul>
+        <p class="empty" id="week-empty">Nothing parked for this week.</p>
+      </section>
+
+      <section class="card slot" aria-labelledby="hidden-heading">
+        <p class="eyebrow" id="hidden-heading">4 · Not now — out of sight</p>
+        <ul class="items" id="hidden-list" aria-live="polite"></ul>
+        <p class="empty" id="hidden-empty">Nothing hidden. That is allowed too.</p>
+      </section>
+    </div>
+
+    <p class="actions">
+      <button type="button" class="linkbtn" id="clear-all">CLEAR EVERYTHING</button>
+    </p>
+
+    <footer>
+      Happy and Balanced with KamelDi · The 3-Slot Brain Dump. Saved on this device only.
+      <br /><a href="5-minute-reset-app.html">Open the 5-Minute Reset →</a> · <a href="index.html">Back to home</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'kameldi-brain-dump-v1';
+      var slots = { dump: 'dump-list', today: 'today-list', week: 'week-list', hidden: 'hidden-list' };
+      var items = [];
+      var nextId = 1;
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return;
+          items = parsed.filter(function (item) {
+            return item && typeof item.text === 'string' && slots[item.slot];
+          });
+          items.forEach(function (item) {
+            if (typeof item.id === 'number' && item.id >= nextId) nextId = item.id + 1;
+          });
+        } catch (err) {
+          items = [];
+        }
+      }
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (err) {}
+      }
+
+      function makeButton(label, slot, id) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        btn.setAttribute('data-slot', slot);
+        btn.setAttribute('data-id', String(id));
+        return btn;
+      }
+
+      function renderItem(item) {
+        var li = document.createElement('li');
+        li.className = 'item';
+
+        var text = document.createElement('span');
+        text.className = 'item-text';
+        text.textContent = item.text;
+
+        var actions = document.createElement('span');
+        actions.className = 'item-actions';
+
+        if (item.slot === 'dump') {
+          actions.appendChild(makeButton('Today', 'today', item.id));
+          actions.appendChild(makeButton('This week', 'week', item.id));
+          actions.appendChild(makeButton('Hide', 'hidden', item.id));
+        } else {
+          actions.appendChild(makeButton('Back to dump', 'dump', item.id));
+        }
+
+        li.appendChild(text);
+        li.appendChild(actions);
+        return li;
+      }
+
+      function render() {
+        Object.keys(slots).forEach(function (slot) {
+          var list = document.getElementById(slots[slot]);
+          var empty = document.getElementById(slots[slot].replace('-list', '-empty'));
+          list.textContent = '';
+          var group = items.filter(function (item) { return item.slot === slot; });
+          group.forEach(function (item) { list.appendChild(renderItem(item)); });
+          if (empty) empty.hidden = group.length > 0;
+        });
+      }
+
+      function setSlot(id, slot) {
+        if (!slots[slot]) return;
+        if (slot === 'today') {
+          items.forEach(function (item) {
+            if (item.slot === 'today' && item.id !== id) item.slot = 'dump';
+          });
+        }
+        items.forEach(function (item) {
+          if (item.id === id) item.slot = slot;
+        });
+        save();
+        render();
+      }
+
+      function addItem(text) {
+        var clean = text.trim();
+        if (!clean) return;
+        items.unshift({ id: nextId++, text: clean, slot: 'dump' });
+        save();
+        render();
+      }
+
+      document.getElementById('dump-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        var input = document.getElementById('task-input');
+        addItem(input.value);
+        input.value = '';
+        input.focus();
+      });
+
+      document.querySelector('.slots').addEventListener('click', handleAction);
+      document.getElementById('dump-list').addEventListener('click', handleAction);
+
+      function handleAction(event) {
+        var btn = event.target.closest('button[data-id]');
+        if (!btn) return;
+        var id = Number(btn.getAttribute('data-id'));
+        setSlot(id, btn.getAttribute('data-slot'));
+      }
+
+      document.getElementById('clear-all').addEventListener('click', function () {
+        if (!items.length) return;
+        if (!window.confirm('Clear every task from all three slots?')) return;
+        items = [];
+        save();
+        render();
+      });
+
+      load();
+      render();
+    })();
+  </script>
+</body>
+</html>
