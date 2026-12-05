@@ -50,6 +50,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 .btn{display:inline-block;border:0;cursor:pointer;background:var(--sage-d);color:var(--parch);padding:16px 34px;font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:background .3s}
 .btn:hover{background:var(--ink)}
 .btn[disabled]{opacity:.6;cursor:wait}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn.ghost{background:transparent;color:var(--sage-d);border:.5px solid var(--sage-d)}
+.btn.ghost:hover{background:var(--sage-d);color:var(--parch)}
 /* register */
 .reg{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;border-top:.5px solid rgba(26,28,30,.5)}
 .reg-l{--desk:clamp(104px,17vw,156px);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2.4vw,26px);padding:64px 24px var(--desk);perspective:1200px;background:linear-gradient(102deg,rgba(212,163,115,.18) 0 9%,rgba(212,163,115,0) 9% 26%,rgba(125,132,113,.12) 26% 38%,rgba(125,132,113,0) 38% 100%),linear-gradient(78deg,rgba(255,255,255,.3) 0 6%,rgba(255,255,255,0) 6% 46%,rgba(198,166,137,.14) 46% 58%,rgba(198,166,137,0) 58% 100%),radial-gradient(120% 88% at 26% -6%,#f6efe1 0%,#eadfcc 44%,#d5c8b1 100%)}
@@ -137,7 +140,8 @@ footer p{position:relative}
     <p class="mono" style="margin:0;color:var(--sage-d)">THE 5-MINUTE PARALYSIS RESET</p>
     <h1>You are not lazy.<br><em>You are misaligned.</em></h1>
     <p>When your chest tightens and your hand reaches for the phone, it is not a character flaw. It is a nervous system asking for safety before motion. Get the free field manual.</p>
-    <a class="btn" href="#register">BEGIN MY RESTORATION</a>
+    <p class="hero-cta"><a class="btn" href="#register">BEGIN MY RESTORATION</a>
+    <a class="btn ghost" href="you-are-not-lazy-kameldi.pdf" download="You-Are-Not-Lazy-KamelDi.pdf" aria-label="Download the PDF: You are not lazy, by KamelDi">DOWNLOAD THE PDF</a></p>
   </div>
 </header>
 
