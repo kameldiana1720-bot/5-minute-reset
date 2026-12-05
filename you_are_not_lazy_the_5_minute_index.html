@@ -122,13 +122,100 @@
         font-size: 24px;
       }
     }
+    /* Mobile readability — compact header and stacked comparison rows */
+    @media (max-width: 639px) {
+      #site-header-inner {
+        flex-wrap: nowrap;
+        gap: 10px;
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+      #site-header-inner > a:first-child {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      /* Keep the book title readable instead of truncating two lines */
+      #site-header-inner > a:first-child {
+        gap: 8px;
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+      #site-header-inner > a:first-child > div > span:first-child {
+        display: none;
+      }
+      #site-header-inner > a:first-child > div > span:last-child {
+        font-size: 15px;
+      }
+      #site-header-inner > div a {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      /* The unlock shortcut duplicates the hero CTA right below it */
+      #nav-unlock-btn {
+        display: none;
+      }
+      .hero-badge {
+        font-size: 10px;
+        line-height: 1.5;
+        letter-spacing: 0.1em;
+      }
+      .editorial-heading {
+        text-wrap: balance;
+      }
+      .compare-wrap {
+        overflow: visible;
+      }
+      .compare-table,
+      .compare-table tbody,
+      .compare-table tr,
+      .compare-table td {
+        display: block;
+        width: 100%;
+      }
+      .compare-table thead {
+        display: none;
+      }
+      .compare-table tr {
+        padding: 18px 20px;
+      }
+      .compare-table td {
+        padding: 0;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .compare-table td:first-child {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .compare-table td:first-child::before {
+        display: none;
+      }
+      .compare-table td + td {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 0.5px solid rgba(42, 46, 41, 0.1);
+      }
+      .compare-table td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10px;
+        line-height: 1.2;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #5E6554;
+      }
+    }
   </style>
 </head>
 <body class="bg-cream text-charcoal antialiased selection:bg-sandDeep selection:text-charcoal">
 
   <!-- Top Minimal Navigation -->
   <header class="sticky top-0 z-30 border-b border-sandDeep/90 bg-cream/95 backdrop-blur-sm">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+    <div id="site-header-inner" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
       <a href="#top" class="flex min-w-0 items-center gap-2.5 rounded-xl px-2 py-1 text-left transition hover:bg-sand/70">
         <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-oliveDeep text-xs font-semibold tracking-wider text-cream">KD</span>
         <div class="min-w-0">
@@ -169,7 +256,7 @@
     <section class="border-b border-sandDeep/80 bg-cream">
       <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div class="mx-auto max-w-3xl text-center">
-          <p class="mb-4 inline-block rounded-full border border-sandDeep bg-sand px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-oliveMuted">
+          <p class="hero-badge mb-4 inline-block rounded-full border border-sandDeep bg-sand px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-oliveMuted">
             eBook &amp; Interactive Reset · The 5-Minute Paralysis Reset
           </p>
 
@@ -221,8 +308,8 @@
 
         <!-- Comparison Table -->
         <div class="mt-10 overflow-hidden rounded-2xl border border-sandDeep bg-cream shadow-sm">
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left text-sm">
+          <div class="compare-wrap overflow-x-auto">
+            <table class="compare-table w-full border-collapse text-left text-sm">
               <thead>
                 <tr class="border-b border-sandDeep bg-sand/85 text-xs font-semibold uppercase tracking-wider text-charcoal">
                   <th scope="col" class="px-5 py-4">Traditional Advice</th>
@@ -232,24 +319,24 @@
               </thead>
               <tbody class="divide-y divide-sandDeep/70 text-oliveMuted">
                 <tr>
-                  <td class="px-5 py-4 font-semibold text-charcoal">“Eat the Frog First”</td>
-                  <td class="px-5 py-4">Forcing the highest-stakes task first spikes threat stress and deepens avoidance.</td>
-                  <td class="px-5 py-4 text-charcoal">Break the freeze in Minute 1, then pick a 2-minute micro-step in Minute 2.</td>
+                  <td data-label="Traditional advice" class="px-5 py-4 font-semibold text-charcoal">“Eat the Frog First”</td>
+                  <td data-label="Why it backfires" class="px-5 py-4">Forcing the highest-stakes task first spikes threat stress and deepens avoidance.</td>
+                  <td data-label="The 5-minute reset" class="px-5 py-4 text-charcoal">Break the freeze in Minute 1, then pick a 2-minute micro-step in Minute 2.</td>
                 </tr>
                 <tr>
-                  <td class="px-5 py-4 font-semibold text-charcoal">Long Detailed To-Do Lists</td>
-                  <td class="px-5 py-4">Dozens of competing items overload working memory and trigger visual freeze.</td>
-                  <td class="px-5 py-4 text-charcoal">Use the 3-Slot Brain Dump Filter and hide everything except one relief target.</td>
+                  <td data-label="Traditional advice" class="px-5 py-4 font-semibold text-charcoal">Long Detailed To-Do Lists</td>
+                  <td data-label="Why it backfires" class="px-5 py-4">Dozens of competing items overload working memory and trigger visual freeze.</td>
+                  <td data-label="The 5-minute reset" class="px-5 py-4 text-charcoal">Use the 3-Slot Brain Dump Filter and hide everything except one relief target.</td>
                 </tr>
                 <tr>
-                  <td class="px-5 py-4 font-semibold text-charcoal">“Just Use Willpower”</td>
-                  <td class="px-5 py-4">Willpower is a limited resource that collapses when self-blame is high.</td>
-                  <td class="px-5 py-4 text-charcoal">Lower starting friction with a 20% ugly first draft and a gentle timer.</td>
+                  <td data-label="Traditional advice" class="px-5 py-4 font-semibold text-charcoal">“Just Use Willpower”</td>
+                  <td data-label="Why it backfires" class="px-5 py-4">Willpower is a limited resource that collapses when self-blame is high.</td>
+                  <td data-label="The 5-minute reset" class="px-5 py-4 text-charcoal">Lower starting friction with a 20% ugly first draft and a gentle timer.</td>
                 </tr>
                 <tr>
-                  <td class="px-5 py-4 font-semibold text-charcoal">Rigid 90-Minute Sprints</td>
-                  <td class="px-5 py-4">Long time blocks feel suffocating when your nervous system is already braced.</td>
-                  <td class="px-5 py-4 text-charcoal">Commit to five calm minutes with full permission to pause afterward.</td>
+                  <td data-label="Traditional advice" class="px-5 py-4 font-semibold text-charcoal">Rigid 90-Minute Sprints</td>
+                  <td data-label="Why it backfires" class="px-5 py-4">Long time blocks feel suffocating when your nervous system is already braced.</td>
+                  <td data-label="The 5-minute reset" class="px-5 py-4 text-charcoal">Commit to five calm minutes with full permission to pause afterward.</td>
                 </tr>
               </tbody>
             </table>
